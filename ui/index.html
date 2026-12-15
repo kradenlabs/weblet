@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Weblet</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Shared icon set. Everything is drawn on a 24px grid for optical calm. -->
+    <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="i-mark" viewBox="0 0 24 24">
+        <path d="M3.5 9c2.3 0 2.3 3.2 4.6 3.2S10.4 9 12.7 9s2.3 3.2 4.6 3.2S19.6 9 21.5 9" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" />
+        <path d="M3.5 15.4c2.3 0 2.3 3.2 4.6 3.2s2.3-3.2 4.6-3.2 2.3 3.2 4.6 3.2 2.3-3.2 4.2-3.2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" opacity=".5" />
+      </symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="i-forward" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="i-reload" viewBox="0 0 24 24"><path d="M20.2 12a8.2 8.2 0 1 1-2.4-5.8M20.2 4.2v5.6h-5.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></symbol>
+      <symbol id="i-minimize" viewBox="0 0 24 24"><path d="M6 12h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></symbol>
+      <symbol id="i-maximize" viewBox="0 0 24 24"><rect x="6.2" y="6.2" width="11.6" height="11.6" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.6" /></symbol>
+      <symbol id="i-restore" viewBox="0 0 24 24"><rect x="8.2" y="8.2" width="9.6" height="9.6" rx="2" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M6.4 15.2V8.6a2.2 2.2 0 0 1 2.2-2.2h6.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></symbol>
+      <symbol id="i-more" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.5" fill="currentColor" /><circle cx="12" cy="12" r="1.5" fill="currentColor" /><circle cx="18" cy="12" r="1.5" fill="currentColor" /></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.2 14.6A8.6 8.6 0 1 1 9.4 3.8a7 7 0 0 0 10.8 10.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" /></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7" /><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5.2" y="10" width="13.6" height="9.6" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M8.2 10V7.4a3.8 3.8 0 0 1 7.6 0V10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M3.8 12h16.4M12 3.8c2.6 2.6 2.6 13.8 0 16.4M12 3.8c-2.6 2.6-2.6 13.8 0 16.4" fill="none" stroke="currentColor" stroke-width="1.5" /></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.7" /><path d="M15.8 15.8l4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M9 7V5.6A1.6 1.6 0 0 1 10.6 4h2.8A1.6 1.6 0 0 1 15 5.6V7m2.4 0l-.8 11.4a2 2 0 0 1-2 1.9H9.4a2 2 0 0 1-2-1.9L6.6 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+    </svg>
+
+    <div id="app">
+      <div class="drag-strip" data-tauri-drag-region></div>
+
+      <header id="chrome" data-tauri-drag-region>
+        <button id="home" class="brand" title="Weblet home" aria-label="Weblet home">
+          <svg><use href="#i-mark" /></svg>
+        </button>
+
+        <div class="nav-group">
+          <button id="back" class="icon-btn" title="Back  ·  Alt+Left" aria-label="Back" disabled>
+            <svg><use href="#i-back" /></svg>
+          </button>
+          <button id="forward" class="icon-btn" title="Forward  ·  Alt+Right" aria-label="Forward" disabled>
+            <svg><use href="#i-forward" /></svg>
+          </button>
+          <button id="reload" class="icon-btn" title="Reload  ·  Ctrl+R" aria-label="Reload">
+            <svg><use href="#i-reload" /></svg>
+          </button>
+        </div>
+
+        <form id="address-form" class="address" autocomplete="off">
+          <span id="address-icon" class="address-icon" aria-hidden="true">
+            <svg><use href="#i-globe" /></svg>
+          </span>
+          <input
+            id="address"
+            type="text"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            aria-label="Address and search"
+            placeholder="Search or enter an address"
+          />
+          <span id="loading" class="spinner" aria-label="Loading" hidden></span>
+        </form>
+
+        <div class="tool-group">
+          <button id="theme-toggle" class="icon-btn" title="Switch theme" aria-label="Switch theme">
+            <svg><use href="#i-moon" /></svg>
+          </button>
+          <button id="menu-btn" class="icon-btn" title="Menu" aria-label="Menu" aria-haspopup="menu" aria-expanded="false">
+            <svg><use href="#i-more" /></svg>
+          </button>
+        </div>
+
+        <div class="window-controls" aria-label="Window controls">
+          <button id="win-min" class="win-btn" title="Minimize" aria-label="Minimize">
+            <svg><use href="#i-minimize" /></svg>
+          </button>
+          <button id="win-max" class="win-btn" title="Maximize" aria-label="Maximize">
+            <svg><use href="#i-maximize" /></svg>
+          </button>
+          <button id="win-close" class="win-btn close" title="Close" aria-label="Close">
+            <svg><use href="#i-close" /></svg>
+          </button>
+        </div>
+      </header>
+
+      <aside id="tabs-panel" aria-label="Tabs">
+        <div class="rail-head">
+          <span>Tabs</span>
+          <button id="new-tab" class="rail-btn" title="New tab  ·  Ctrl+T" aria-label="New tab">
+            <svg><use href="#i-plus" /></svg>
+          </button>
+        </div>
+        <div id="tabs" role="tablist" aria-label="Tabs"></div>
+      </aside>
+
+      <main id="content">
+        <div id="page-frame" aria-hidden="true"></div>
+        <div id="viewport" aria-hidden="true"></div>
+
+        <section id="newtab" aria-label="New tab">
+          <div class="newtab-inner">
+            <div class="greeting-block">
+              <div class="clock-line">
+                <span id="clock-date">a quiet moment</span>
+                <span class="clock-dot" aria-hidden="true">·</span>
+                <span id="clock-time">--:--</span>
+              </div>
+              <h1 id="greeting" class="greeting">Good morning</h1>
+            </div>
+
+            <form id="search-form" class="hero-search" autocomplete="off">
+              <svg class="search-glyph" aria-hidden="true"><use href="#i-search" /></svg>
+              <input
+                id="search-input"
+                type="text"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Search or enter an address"
+                aria-label="Search the web"
+              />
+            </form>
+
+            <div id="shortcuts" class="shortcuts" aria-label="Shortcuts"></div>
+          </div>
+        </section>
+      </main>
+
+      <div id="menu" class="menu" role="menu" hidden>
+        <button role="menuitem" data-action="new-tab"><span>New tab</span><kbd>Ctrl T</kbd></button>
+        <button role="menuitem" data-action="reload"><span>Reload</span><kbd>Ctrl R</kbd></button>
+        <div class="menu-sep"></div>
+        <button role="menuitem" data-action="theme"><span>Switch theme</span></button>
+        <button role="menuitem" data-action="about"><span>About Weblet</span></button>
+        <div class="menu-sep"></div>
+        <button role="menuitem" data-action="close-tab" class="danger"><span>Close tab</span><kbd>Ctrl W</kbd></button>
+      </div>
+
+      <div id="modal-backdrop" class="modal-backdrop" hidden>
+        <section id="shortcut-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="shortcut-title" hidden>
+          <form id="shortcut-form" autocomplete="off">
+            <div class="sheet-head">
+              <button type="button" id="shortcut-cancel" class="sheet-back" aria-label="Back">
+                <svg><use href="#i-back" /></svg>
+              </button>
+              <h2 id="shortcut-title">Add shortcut</h2>
+            </div>
+            <label for="shortcut-url">Website address
+              <input id="shortcut-url" type="text" maxlength="2048" placeholder="example.com" required />
+            </label>
+            <label for="shortcut-name">Name <span>optional</span>
+              <input id="shortcut-name" type="text" maxlength="40" placeholder="Use website name" />
+            </label>
+            <div class="modal-actions">
+              <button type="submit" class="btn primary">Create</button>
+            </div>
+          </form>
+        </section>
+
+        <section id="about-modal" class="modal about" role="dialog" aria-modal="true" aria-labelledby="about-title" hidden>
+          <div class="about-head">
+            <span class="about-mark"><svg><use href="#i-mark" /></svg></span>
+            <div>
+              <h2 id="about-title">Weblet</h2>
+              <p class="about-version">version 0.1.0 · a small, quiet browser</p>
+            </div>
+          </div>
+          <p class="modal-sub">
+            Built with Rust and Tauri. Every page is a real WebView2 webview, and your tabs stay on this computer.
+          </p>
+          <div class="about-keys">
+            <span><kbd>Ctrl T</kbd> new tab</span>
+            <span><kbd>Ctrl W</kbd> close tab</span>
+            <span><kbd>Ctrl L</kbd> address</span>
+            <span><kbd>Ctrl R</kbd> reload</span>
+            <span><kbd>Alt ←</kbd> back</span>
+            <span><kbd>Alt →</kbd> forward</span>
+          </div>
+          <div class="about-credit">
+            <p>
+              Interface inspired by <strong>Drift</strong>, the quiet browser by
+              <strong>Mips</strong>. Weblet is an independent project, not a fork.
+            </p>
+            <button type="button" id="drift-credit" class="credit-link">
+              github.com/mipsofc/drift
+            </button>
+          </div>
+          <div class="modal-actions">
+            <button type="button" id="about-close" class="btn primary">Close</button>
+          </div>
+        </section>
+      </div>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

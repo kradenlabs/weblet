@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-page-forward"
+description = "Enables the page_forward command without any pre-configured scope."
+commands.allow = ["page_forward"]
+
+[[permission]]
+identifier = "deny-page-forward"
+description = "Denies the page_forward command without any pre-configured scope."
+commands.deny = ["page_forward"]

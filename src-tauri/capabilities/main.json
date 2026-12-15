@@ -1,0 +1,22 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main",
+  "description": "Weblet's own chrome. Website pages receive no capabilities.",
+  "webviews": ["main"],
+  "permissions": [
+    "core:window:default",
+    "core:event:default",
+    "core:window:allow-minimize",
+    "core:window:allow-toggle-maximize",
+    "core:window:allow-is-maximized",
+    "core:window:allow-close",
+    "core:window:allow-start-dragging",
+    "core:window:allow-set-title",
+    "allow-show-page",
+    "allow-hide-page",
+    "allow-close-page",
+    "allow-set-bounds",
+    "allow-page-back",
+    "allow-page-forward"
+  ]
+}
