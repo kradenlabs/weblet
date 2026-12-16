@@ -17,6 +17,8 @@ inspired by [Drift](https://github.com/mipsofc/drift).
 - **A calm new tab page.** A small date and time line, a short greeting, a
   borderless search field, and compact shortcut pills with real favicons. Light
   and dark themes follow the system until you choose one.
+- **Settings.** Open the menu or press `Ctrl+,` to choose a theme, set a new-tab
+  background, manage unpacked extensions, or style Weblet with CSS.
 - **Accurate history.** Back and forward state comes from WebView2 itself,
   including redirects and in-page navigation.
 - **A real browsing profile.** Cookies and logins persist in a local WebView2
@@ -60,9 +62,11 @@ ui/                 the browser chrome (no bundler, no framework)
   index.html        tabs, address bar, new tab page, menu, dialogs
   styles.css        the graphite frame, rail, and new tab page, light + dark
   app.js            tab state, session restore, shortcuts, chrome events
+  settings.js       appearance preferences and extension controls
 
 src-tauri/
   src/main.rs       child webviews, navigation, history reporting, shaping
+  src/extensions.rs WebView2 browsing profile extension manager
   build.rs          generates permissions for the app commands
   capabilities/     only the `main` chrome webview is trusted
   tauri.conf.json   window and security policy
@@ -82,8 +86,11 @@ treated as a host when it looks like one, and as a DuckDuckGo search otherwise.
   corners and page-focused keyboard shortcuts) is behind `cfg(windows)`; the
   core Tauri code is portable in principle, but it has only been exercised on
   Windows.
-- This is an early, small browser, not an audited daily driver. There is no
-  extension support, download shelf, or password manager.
+- WebView2 loads extensions from their unpacked folders. Keep those folders in
+  place after installation. Extensions that require a toolbar popup have limited
+  functionality in Weblet.
+- Custom CSS applies to Weblet’s interface. Press `Ctrl+,` to open Settings with
+  custom CSS paused, then choose **Custom CSS → Reset** to clear it.
 
 ## Credits
 

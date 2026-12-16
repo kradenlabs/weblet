@@ -17,6 +17,7 @@
     "allow-close-page",
     "allow-set-bounds",
     "allow-page-back",
-    "allow-page-forward"
+    "allow-page-forward",
+    "allow-manage-extensions"
   ]
 }

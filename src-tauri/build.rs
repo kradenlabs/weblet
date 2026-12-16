@@ -6,6 +6,7 @@ fn main() {
         "set_bounds",
         "page_back",
         "page_forward",
+        "manage_extensions",
     ]);
 
     tauri_build::try_build(tauri_build::Attributes::new().app_manifest(manifest))

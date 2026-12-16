@@ -3,6 +3,8 @@
    Tabs, address bar, new tab page, and the quiet bits in between.
 --------------------------------------------------------------------------- */
 
+import { initSettings, settingsModal } from "./settings.js";
+
 const TAURI = window.__TAURI__;
 const invoke = TAURI?.core?.invoke ?? (async () => undefined);
 const appWindow = TAURI?.window?.getCurrentWindow?.() ?? null;
@@ -377,7 +379,11 @@ function applyTheme() {
 }
 
 function toggleTheme() {
-  state.theme = resolvedTheme() === "dark" ? "light" : "dark";
+  setTheme(resolvedTheme() === "dark" ? "light" : "dark");
+}
+
+function setTheme(theme) {
+  state.theme = theme;
   try {
     localStorage.setItem(THEME_KEY, state.theme);
   } catch {
@@ -913,15 +919,31 @@ function showModal(panel) {
   // The rise animation scales the panel for a moment; settle the hole after.
   setTimeout(syncOverlayClip, 200);
   requestAnimationFrame(() => {
-    panel.querySelector("input, button.primary, button")?.focus();
+    if (!panel.hidden) panel.querySelector("input, button.primary, button")?.focus();
   });
+}
+
+const settingsUnderlay = document.querySelectorAll('#chrome, #tabs-panel, #content');
+
+function openSettings() {
+  if (!settingsModal.hidden) return;
+  closeMenu();
+  for (const element of settingsUnderlay) element.inert = true;
+  settings.open();
+  showModal(settingsModal);
 }
 
 function closeModal() {
   if (modalBackdrop.hidden) return;
+  const closingSettings = !settingsModal.hidden;
   modalBackdrop.hidden = true;
   for (const modal of modalBackdrop.querySelectorAll(".modal")) {
     modal.hidden = true;
+  }
+  if (closingSettings) {
+    for (const element of settingsUnderlay) element.inert = false;
+    settings.close();
+    menuBtn.focus();
   }
   syncOverlayClip();
 }
@@ -1022,13 +1044,16 @@ window.addEventListener("weblet:page-focus", () => {
   if (document.activeElement === addressInput) addressInput.blur();
   if (document.activeElement === searchInput) searchInput.blur();
   closeMenu();
-  closeModal();
+  if (settingsModal.hidden) closeModal();
   updateChrome(true);
 });
 
 window.addEventListener("weblet:shortcut", (event) => {
   const action = event.detail?.action;
   switch (action) {
+    case "settings":
+      openSettings();
+      break;
     case "address":
       focusAddressBar();
       break;
@@ -1098,8 +1123,8 @@ menu.addEventListener("click", (event) => {
     case "reload":
       reload();
       break;
-    case "theme":
-      toggleTheme();
+    case "settings":
+      openSettings();
       break;
     case "about":
       showModal(aboutModal);
@@ -1160,6 +1185,11 @@ winClose.addEventListener("click", () => {
 });
 
 document.addEventListener("keydown", (event) => {
+  if (event.ctrlKey && !event.altKey && event.code === "Comma") {
+    event.preventDefault();
+    if (settingsModal.hidden) openSettings();
+    return;
+  }
   if (!modalBackdrop.hidden) {
     if (event.key === "Escape") {
       event.preventDefault();
@@ -1259,9 +1289,9 @@ function init() {
   updateClock();
   setInterval(updateClock, 20_000);
 
-  if (state.theme === "auto") {
-    media.addEventListener("change", applyTheme);
-  }
+  media.addEventListener("change", () => {
+    if (state.theme === "auto") applyTheme();
+  });
 
   syncMaxIcon();
   appWindow?.onResized?.(() => syncMaxIcon())?.catch?.(() => {});
@@ -1269,12 +1299,19 @@ function init() {
   requestAnimationFrame(() => {
     setTimeout(() => {
       syncPage();
-      if (!activeTab()?.url) focusAddressBar();
+      if (!activeTab()?.url && modalBackdrop.hidden) focusAddressBar();
     }, 50);
   });
 
   new ResizeObserver(queueBounds).observe(viewport);
   window.addEventListener("resize", queueBounds);
 }
+
+const settings = initSettings({
+  getTheme: () => state.theme,
+  setTheme,
+  invoke: TAURI?.core?.invoke,
+  close: closeModal,
+});
 
 init();

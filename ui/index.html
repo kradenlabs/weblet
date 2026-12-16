@@ -135,7 +135,7 @@
         <button role="menuitem" data-action="new-tab"><span>New tab</span><kbd>Ctrl T</kbd></button>
         <button role="menuitem" data-action="reload"><span>Reload</span><kbd>Ctrl R</kbd></button>
         <div class="menu-sep"></div>
-        <button role="menuitem" data-action="theme"><span>Switch theme</span></button>
+        <button role="menuitem" data-action="settings"><span>Settings</span><kbd>Ctrl ,</kbd></button>
         <button role="menuitem" data-action="about"><span>About Weblet</span></button>
         <div class="menu-sep"></div>
         <button role="menuitem" data-action="close-tab" class="danger"><span>Close tab</span><kbd>Ctrl W</kbd></button>
@@ -160,6 +160,80 @@
               <button type="submit" class="btn primary">Create</button>
             </div>
           </form>
+        </section>
+
+
+        <section id="settings-modal" class="modal settings" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
+          <header class="settings-head">
+            <h2 id="settings-title">Settings</h2>
+            <button type="button" id="settings-close" class="icon-btn" aria-label="Close settings" title="Close settings">
+              <svg aria-hidden="true"><use href="#i-close" /></svg>
+            </button>
+          </header>
+          <nav class="settings-nav" aria-label="Settings sections">
+            <button type="button" class="btn" data-settings-panel="themes" aria-controls="settings-themes" aria-pressed="true">Themes</button>
+            <button type="button" class="btn" data-settings-panel="backgrounds" aria-controls="settings-backgrounds" aria-pressed="false">Backgrounds</button>
+            <button type="button" class="btn" data-settings-panel="extensions" aria-controls="settings-extensions" aria-pressed="false">Extensions</button>
+            <button type="button" class="btn" data-settings-panel="css" aria-controls="settings-css" aria-pressed="false">Custom CSS</button>
+          </nav>
+
+          <div class="settings-pane" id="settings-themes">
+            <h3>Browser theme</h3>
+            <fieldset class="setting-options">
+              <legend class="sr-only">Browser theme</legend>
+              <label><input type="radio" name="browser-theme" value="auto" /><span class="theme-preview system"></span>System</label>
+              <label><input type="radio" name="browser-theme" value="light" /><span class="theme-preview light"></span>Light</label>
+              <label><input type="radio" name="browser-theme" value="dark" /><span class="theme-preview dark"></span>Dark</label>
+            </fieldset>
+          </div>
+
+          <div class="settings-pane" id="settings-backgrounds" hidden>
+            <h3>New tab background</h3>
+            <fieldset class="setting-options">
+              <legend class="sr-only">Background presets</legend>
+              <label><input type="radio" name="background" value="default" /><span class="background-preview"></span>Default</label>
+              <label><input type="radio" name="background" value="dusk" /><span class="background-preview dusk"></span>Dusk</label>
+              <label><input type="radio" name="background" value="tide" /><span class="background-preview tide"></span>Tide</label>
+              <label><input type="radio" name="background" value="ember" /><span class="background-preview ember"></span>Ember</label>
+            </fieldset>
+            <form id="background-form">
+              <label for="background-url">Image URL</label>
+              <div class="setting-row">
+                <input id="background-url" type="url" maxlength="2048" placeholder="https://example.com/image.jpg" required />
+                <button type="submit" class="btn primary">Use URL</button>
+              </div>
+            </form>
+            <label for="background-file" class="setting-file">Or choose an image file <span>JPEG, PNG, WebP, GIF or AVIF, up to 2 MB</span>
+              <input id="background-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" />
+            </label>
+            <p id="background-status" class="setting-status" role="status"></p>
+          </div>
+
+          <div class="settings-pane" id="settings-extensions" hidden>
+            <h3>Browser extensions</h3>
+            <p class="modal-sub">Install an unpacked extension from a folder containing <code>manifest.json</code>. Extensions run in web tabs.</p>
+            <form id="extension-form">
+              <label for="extension-folder">Extension folder</label>
+              <div class="setting-row">
+                <input id="extension-folder" type="text" maxlength="1024" placeholder="C:\Extensions\my-extension" spellcheck="false" required />
+                <button type="submit" class="btn primary">Install</button>
+              </div>
+            </form>
+            <p id="extension-status" class="setting-status" role="status"></p>
+            <ul id="extension-list" class="extension-list" aria-label="Installed extensions"></ul>
+          </div>
+
+          <div class="settings-pane" id="settings-css" hidden>
+            <h3>Custom CSS</h3>
+            <p class="modal-sub" id="css-help">Style Weblet’s toolbar, tab rail, and new tab page. Saved CSS takes effect when you close Settings.</p>
+            <label for="custom-css">Stylesheet</label>
+            <textarea id="custom-css" rows="6" maxlength="65536" spellcheck="false" aria-describedby="css-help" placeholder=":root { --radius-panel: 20px; }"></textarea>
+            <div class="modal-actions">
+              <button type="button" id="css-reset" class="btn">Reset</button>
+              <button type="button" id="css-save" class="btn primary">Save CSS</button>
+            </div>
+            <p id="css-status" class="setting-status" role="status"></p>
+          </div>
         </section>
 
         <section id="about-modal" class="modal about" role="dialog" aria-modal="true" aria-labelledby="about-title" hidden>

@@ -7,6 +7,8 @@
 //! content area. Only the `main` webview has capabilities, so pages cannot call
 //! into the application.
 
+mod extensions;
+
 use std::sync::Mutex;
 use tauri::webview::{NewWindowResponse, WebviewBuilder};
 use tauri::{
@@ -176,6 +178,20 @@ fn active_label(app: &AppHandle) -> Result<String, String> {
         .ok_or_else(|| "Open a page first.".to_string())
 }
 
+fn browsing_webview(
+    app: &AppHandle,
+    label: String,
+    url: WebviewUrl,
+) -> Result<WebviewBuilder<tauri::Wry>, String> {
+    let data_dir = app.path().app_local_data_dir().map_err(err)?.join("profile");
+    let builder = WebviewBuilder::new(label, url)
+        .data_directory(data_dir)
+        .disable_drag_drop_handler();
+    #[cfg(windows)]
+    let builder = builder.browser_extensions_enabled(true);
+    Ok(builder)
+}
+
 #[tauri::command]
 async fn show_page(
     caller: Webview,
@@ -227,11 +243,6 @@ async fn show_page(
         return Ok(());
     }
 
-    let data_dir = app
-        .path()
-        .app_local_data_dir()
-        .map_err(err)?
-        .join("profile");
     let window = app
         .get_window("main")
         .ok_or_else(|| "Weblet's window was closed.".to_string())?;
@@ -242,9 +253,7 @@ async fn show_page(
     let app_for_url = app.clone();
     let app_for_popup = app.clone();
 
-    let builder = WebviewBuilder::new(label.clone(), WebviewUrl::External(url))
-        .data_directory(data_dir)
-        .disable_drag_drop_handler()
+    let builder = browsing_webview(&app, label, WebviewUrl::External(url))?
         .on_navigation(move |target| {
             if !web_url(target) {
                 return false;
@@ -607,6 +616,7 @@ fn watch_shortcuts(page: &Webview, app: AppHandle) -> tauri::Result<()> {
 
             let action: Option<String> = if ctrl && !alt {
                 match key {
+                    0xBC => Some("settings".into()),  // Ctrl+Comma
                     0x4C => Some("address".into()),   // Ctrl+L
                     0x54 => Some("new-tab".into()),   // Ctrl+T
                     0x57 => Some("close-tab".into()), // Ctrl+W
@@ -637,7 +647,8 @@ fn watch_shortcuts(page: &Webview, app: AppHandle) -> tauri::Result<()> {
             let app = app.clone();
             tauri::async_runtime::spawn(async move {
                 if let Some(chrome) = app.get_webview("main") {
-                    if action == "address"
+                    if action == "settings"
+                        || action == "address"
                         || action == "new-tab"
                         || action == "close-tab"
                         || action == "next-tab"
@@ -672,7 +683,8 @@ fn main() {
             close_page,
             set_bounds,
             page_back,
-            page_forward
+            page_forward,
+            extensions::manage_extensions
         ])
         .run(tauri::generate_context!())
         .expect("Weblet could not start");

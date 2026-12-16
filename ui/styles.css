@@ -924,6 +924,7 @@ body.has-page #newtab {
   }
 }
 
+
 /* --------------------------------- modal --------------------------------- */
 
 .modal-backdrop {
@@ -1216,6 +1217,251 @@ button:focus-visible {
 
 input:focus-visible {
   outline: none;
+}
+
+/* -------------------------------- settings ------------------------------- */
+
+.settings {
+  width: min(570px, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+
+.settings-head,
+.settings-nav {
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+}
+
+.settings-head {
+  justify-content: space-between;
+  padding-top: 14px;
+  padding-bottom: 8px;
+}
+
+.settings-nav {
+  flex-wrap: wrap;
+  gap: 4px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.settings-nav [aria-pressed="true"] {
+  background: var(--control);
+  color: var(--ink);
+}
+
+.settings-pane {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 18px 20px 20px;
+}
+
+.settings-pane h3 {
+  margin: 0 0 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.settings-pane h3:has(+ .modal-sub) {
+  margin-bottom: 0;
+}
+
+.setting-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+}
+
+.setting-options label {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 0;
+  padding: 7px;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.setting-options label:hover,
+.setting-options label:has(:checked) {
+  background: var(--control);
+  color: var(--ink);
+}
+
+.setting-options label:has(:checked) {
+  border-color: var(--quiet);
+  box-shadow: inset 0 0 0 1px var(--quiet);
+}
+
+.setting-options label:has(:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.settings .setting-options input,
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.theme-preview,
+.background-preview {
+  width: 100%;
+  height: 42px;
+  border: 1px solid var(--edge);
+  border-radius: 5px;
+}
+
+.theme-preview.system {
+  background: linear-gradient(125deg, #fafaf8 49%, #25272b 50%);
+}
+
+.theme-preview.light {
+  background: linear-gradient(#e5e5e0 24%, #fafaf8 24%);
+}
+
+.theme-preview.dark {
+  background: linear-gradient(#34373b 24%, #191b20 24%);
+}
+
+:root {
+  --background-dusk: linear-gradient(145deg, #6d658f, #28293f 78%);
+  --background-tide: linear-gradient(145deg, #428488, #16343c 78%);
+  --background-ember: linear-gradient(145deg, #ab644b, #482d3a 78%);
+}
+
+.background-preview {
+  background: var(--canvas);
+}
+
+.background-preview.dusk, #newtab[data-background="dusk"] {
+  background-image: var(--background-dusk);
+}
+
+.background-preview.tide, #newtab[data-background="tide"] {
+  background-image: var(--background-tide);
+}
+
+.background-preview.ember, #newtab[data-background="ember"] {
+  background-image: var(--background-ember);
+}
+
+#newtab[data-background]:not([data-background="default"]) {
+  --ink: #fff;
+  --quiet: #ececf1;
+  --home-field: #f5f5f5;
+  --home-field-focus: #fff;
+  --pill: #26272ddd;
+  --pill-hover: #3d3e47;
+  --pill-icon: #42434b;
+  background-position: center;
+  background-size: cover;
+}
+
+#newtab[data-background]:not([data-background="default"]) .hero-search {
+  --ink: #22232a;
+  --quiet: #52535c;
+  --accent: #22232a;
+}
+
+#newtab[data-background]:not([data-background="default"]) #search-input::placeholder {
+  color: #5f6068;
+}
+
+#newtab[data-background]:not([data-background="default"]) .clock-line {
+  color: var(--quiet);
+}
+
+#newtab[data-background="image"] {
+  background-image: linear-gradient(#12141c65, #12141cb8), var(--background-image);
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.setting-row input {
+  min-width: 0;
+}
+
+.setting-file {
+  margin-top: 14px;
+}
+
+.setting-file input[type="file"] {
+  height: auto;
+  padding: 6px;
+}
+
+.settings textarea {
+  display: block;
+  width: 100%;
+  resize: vertical;
+  padding: 10px;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  background: var(--canvas);
+  color: var(--ink);
+  font: 12px/1.5 Consolas, monospace;
+}
+
+.settings :is(input, button, textarea):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.setting-status {
+  margin: 10px 0 0;
+  color: var(--quiet);
+}
+
+.setting-status:empty {
+  display: none;
+}
+
+.extension-list {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.extension-list li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px 4px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+}
+
+.extension-list li > span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.extension-list .btn {
+  flex-shrink: 0;
 }
 
 @media (max-width: 900px) {

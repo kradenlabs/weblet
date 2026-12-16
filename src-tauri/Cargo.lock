@@ -3485,6 +3485,7 @@ dependencies = [
  "tauri-build",
  "url",
  "webview2-com",
+ "windows-core",
 ]
 
 [[package]]

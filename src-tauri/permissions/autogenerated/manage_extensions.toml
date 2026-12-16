@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-manage-extensions"
+description = "Enables the manage_extensions command without any pre-configured scope."
+commands.allow = ["manage_extensions"]
+
+[[permission]]
+identifier = "deny-manage-extensions"
+description = "Denies the manage_extensions command without any pre-configured scope."
+commands.deny = ["manage_extensions"]
